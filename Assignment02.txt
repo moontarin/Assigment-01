@@ -1,0 +1,182 @@
+//task01
+public class LinkedList 
+{
+    static class Node 
+    {
+        int data;
+        Node next;
+
+        Node(int item) 
+        {
+            this.data = item;
+            this.next = null;
+        }
+    }
+
+    // LinkedList class
+    static class LinkedList 
+    {
+        Node head;
+
+        //addLast()
+        public void addLast(int data)
+        {
+            Node newNode = new Node(data);
+            if (head == null) 
+            {
+                head = newNode;
+                return;
+            }
+            Node temp = head;
+            while (temp.next != null) 
+            {
+                temp = temp.next;
+            }
+            temp.next = newNode;
+        }
+
+        //removeLast()
+        public void removeLast() 
+        {
+            if (head == null) 
+            {
+                System.out.println("List is empty!");
+                return;
+            }
+            if (head.next == null) 
+            {
+                head = null;
+                return;
+            }
+            Node temp = head;
+            while (temp.next.next != null) 
+            {
+                temp = temp.next;
+            }
+            temp.next = null; 
+        }
+
+        //removeFirst()
+        public void removeFirst() {
+            if (head == null) {
+                System.out.println("List is empty!");
+                return;
+            }
+            head = head.next;
+        }
+
+        //reverse()
+        public void reverse() 
+        {
+            Node prev = null;
+            Node current = head;
+            Node next = null;
+
+            while (current != null) 
+            {
+                next = current.next; 
+                current.next = prev; 
+                prev = current;      
+                current = next;     
+            }
+            head = prev; // new head
+        }
+
+        //removeKthFromEnd()
+        public void removeKthFromEnd(int k) 
+        {
+            if (head == null) return;
+
+            Node fast = head;
+            Node slow = head;
+
+            for (int i = 0; i < k; i++) 
+            {
+                if (fast == null)
+                { 
+                    return; 
+                }
+                fast = fast.next;
+            }
+            if (fast == null) 
+            {
+                head = head.next;
+                return;
+            }
+
+            while (fast.next != null) 
+            {
+                slow = slow.next;
+                fast = fast.next;
+            }
+            slow.next = slow.next.next;
+        }
+        public void printList() 
+        {
+            Node temp = head;
+            while (temp != null) 
+            {
+                System.out.print(temp.data + " -> ");
+                temp = temp.next;
+            }
+            System.out.println("null");
+        }
+    }
+
+    public static void main(String[] args) 
+    {
+        LinkedList list = new LinkedList();
+
+        list.addLast(10);
+        list.addLast(20);
+        list.addLast(30);
+        System.out.print("Initial List: ");
+        list.printList();
+
+     
+        list.removeLast();
+        System.out.print("After removeLast(): ");
+        list.printList(); 
+
+        list.removeFirst();
+        System.out.print("After removeFirst(): ");
+        list.printList();
+
+     
+        list.reverse();
+        System.out.print("After reverse(): ");
+        list.printList();
+
+
+        list.removeKthFromEnd(2);
+        System.out.print("After removeKthFromEnd(2): ");
+        list.printList();
+    }
+}
+
+
+//task02
+class Main 
+{
+    public static void main(String[] args) 
+    {
+        Solution solution = new Solution();
+        int height = {1,8,6,2,5};
+        int result = solution.maxArea(height);
+        System.out.println("Maximum area: "+ result);
+    }
+}
+class solution
+{
+    public int maxArea(int[]height)
+    {
+        int left=0;
+        int right= height.length-1;
+        int maxArea=0;
+        while (left<right)
+        {
+            
+        }
+    }
+}
+        
